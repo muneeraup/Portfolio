@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "/projects/fst-3.png",
       "/projects/fst-4.png",
     ],
-    liveUrl: "https://faridandsons.com",
+    liveUrl: "https://www.faridsonstravel.com/",
   },
   {
     slug: "farm-house",

@@ -113,7 +113,12 @@ export default function Navbar() {
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) =>
             link.children ? (
-              <li key={link.label} className="relative">
+              <li
+                key={link.label}
+                className="relative"
+                onMouseEnter={() => setPortfolioOpen(true)}
+                onMouseLeave={() => setPortfolioOpen(false)}
+              >
                 <button
                   type="button"
                   className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] transition ${
@@ -121,32 +126,36 @@ export default function Navbar() {
                       ? "text-accent"
                       : "text-white/70 hover:text-white"
                   }`}
-                  onMouseEnter={() => setPortfolioOpen(true)}
-                  onMouseLeave={() => setPortfolioOpen(false)}
+                  aria-expanded={portfolioOpen}
+                  aria-haspopup="true"
                   onClick={() => setPortfolioOpen((v) => !v)}
                 >
                   {link.label}
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      portfolioOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
                 <div
-                  className={`absolute left-1/2 top-full z-50 mt-3 w-40 -translate-x-1/2 rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl transition ${
+                  className={`absolute left-1/2 top-full z-50 w-44 -translate-x-1/2 pt-3 transition ${
                     portfolioOpen
                       ? "visible opacity-100"
-                      : "invisible opacity-0"
+                      : "invisible opacity-0 pointer-events-none"
                   }`}
-                  onMouseEnter={() => setPortfolioOpen(true)}
-                  onMouseLeave={() => setPortfolioOpen(false)}
                 >
-                  {link.children.map((child) => (
-                    <a
-                      key={child.label}
-                      href={child.href}
-                      className="block rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-wider text-white/70 transition hover:bg-white/5 hover:text-accent"
-                      onClick={() => setPortfolioOpen(false)}
-                    >
-                      {child.label}
-                    </a>
-                  ))}
+                  <div className="rounded-xl border border-white/10 bg-black/95 p-2 shadow-xl">
+                    {link.children.map((child) => (
+                      <a
+                        key={child.label}
+                        href={child.href}
+                        className="block rounded-lg px-3 py-2 text-xs font-medium uppercase tracking-wider text-white/70 transition hover:bg-white/5 hover:text-accent"
+                        onClick={() => setPortfolioOpen(false)}
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </li>
             ) : (
